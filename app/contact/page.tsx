@@ -40,12 +40,12 @@ export default function ContactPage() {
               title="Reach Makdas directly"
               description="Prefer to call or email? Makdas and her team are ready to help with any real estate question, big or small."
             />
-            <div className="relative aspect-[4/3] overflow-hidden rounded-sm bg-secondary">
+            <div className="relative aspect-[5/4] overflow-hidden rounded-sm bg-secondary">
               <Image
                 src={agent.portrait || "/placeholder.svg"}
                 alt={`Portrait of ${agent.name}`}
                 fill
-                className="object-cover"
+                className="object-cover object-top"
               />
             </div>
             <ul className="flex flex-col gap-5">
