@@ -1,13 +1,15 @@
 import type { Metadata } from "next"
 import { PageBanner } from "@/components/page-banner"
 import { ListingsExplorer } from "@/components/listings-explorer"
+import { getListings } from "@/lib/ddf/listings"
 
 export const metadata: Metadata = {
   title: "Listings",
   description: "Browse residential and commercial properties for sale and lease across Toronto and the GTA.",
 }
 
-export default function ListingsPage() {
+export default async function ListingsPage() {
+  const listingsData = await getListings();
   return (
     <>
       <PageBanner
@@ -16,7 +18,7 @@ export default function ListingsPage() {
         description="Explore residential and commercial listings for sale and lease across Toronto and the Greater Toronto Area."
         image="/images/property-02.png"
       />
-      <ListingsExplorer />
+      <ListingsExplorer listings={listingsData.listings} />
     </>
   )
 }

@@ -7,13 +7,16 @@ import { WhyChoose } from "@/components/sections/why-choose"
 import { MarketAreasSection } from "@/components/sections/market-areas"
 import { TestimonialsPreview } from "@/components/sections/testimonials-preview"
 import { CtaBanner } from "@/components/sections/cta-banner"
+import { getListings } from "@/lib/ddf/listings"
 
-export default function Home() {
+export default async function Home() {
+  const listingsData = await getListings()
+
   return (
     <>
       <Hero />
       <StatsBar />
-      <FeaturedListings />
+      <FeaturedListings listings={listingsData.listings} />
       <ServiceBlocks />
       <AboutTeaser />
       <WhyChoose />

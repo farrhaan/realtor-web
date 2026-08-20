@@ -1,6 +1,6 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useState } from "react"
 import { Search, SlidersHorizontal } from "lucide-react"
 import { PropertyCard } from "@/components/property-card"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
@@ -14,9 +14,8 @@ import {
 } from "@/components/ui/select"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from "@/components/ui/empty"
-import { listings } from "@/data/listings"
 import { filterListings, sortListings } from "@/lib/listings"
-import type { ListingCategory, SortOption, TransactionType } from "@/types/listing"
+import type { Listing, ListingCategory, SortOption, TransactionType } from "@/types/listing"
 
 const priceRanges = [
   { label: "Any Price", min: undefined, max: undefined },
@@ -45,7 +44,8 @@ export function ListingsExplorer({
   defaultCategory,
   lockTransactionType,
   lockCategory,
-}: ListingsExplorerProps) {
+  listings,
+}: ListingsExplorerProps & { listings: Listing[] }) {
   const [query, setQuery] = useState("")
   const [transactionType, setTransactionType] = useState<TransactionType | "all">(
     defaultTransactionType ?? "all",
@@ -54,21 +54,23 @@ export function ListingsExplorer({
   const [priceRange, setPriceRange] = useState(priceRanges[0].label)
   const [sort, setSort] = useState<SortOption>("recommended")
 
-  const results = useMemo(() => {
-    const range = priceRanges.find((item) => item.label === priceRange) ?? priceRanges[0]
-    const filtered = filterListings({
-      query: query || undefined,
-      transactionType: transactionType === "all" ? undefined : transactionType,
-      category: category === "all" ? undefined : category,
-      minPrice: range.min,
-      maxPrice: range.max,
-    })
-    return sortListings(filtered, sort)
-  }, [query, transactionType, category, priceRange, sort])
+  const [results, setResults] = useState<Listing[]>(listings)
+
+  // useEffect(() => {
+  //   const range = priceRanges.find((item) => item.label === priceRange) ?? priceRanges[0]
+  //   const filtered = filterListings({
+  //     query: query || undefined,
+  //     transactionType: transactionType === "all" ? undefined : transactionType,
+  //     category: category === "all" ? undefined : category,
+  //     minPrice: range.min,
+  //     maxPrice: range.max,
+  //   })
+  //   void sortListings(filtered, sort).then(setResults)
+  // }, [query, transactionType, category, priceRange, sort])
 
   return (
     <div className="mx-auto max-w-7xl px-6 py-12 md:px-10">
-      <div className="flex flex-col gap-4 border-b border-border pb-8 md:flex-row md:items-center md:justify-between">
+      {/* <div className="flex flex-col gap-4 border-b border-border pb-8 md:flex-row md:items-center md:justify-between">
         <div className="flex flex-col gap-4 md:flex-row md:items-center">
           {!lockTransactionType && (
             <ToggleGroup
@@ -145,7 +147,7 @@ export function ListingsExplorer({
             </SelectGroup>
           </SelectContent>
         </Select>
-      </div>
+      </div> */}
 
       {results.length > 0 ? (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">

@@ -14,7 +14,7 @@ export function PropertyCard({ listing }: { listing: Listing }) {
     >
       <div className="relative aspect-[4/3] overflow-hidden">
         <Image
-          src={listing.images[0] || "/placeholder.svg"}
+          src={listing.images[0].url || "/placeholder.svg"}
           alt={listingTitle(listing)}
           fill
           className="object-cover transition-transform duration-700 group-hover:scale-105"
@@ -30,6 +30,9 @@ export function PropertyCard({ listing }: { listing: Listing }) {
                 ? "Leased"
                 : "Sold"}
           </Badge>
+          <Badge className="rounded-sm bg-accent text-primary-foreground">
+            {listing.category === "residential" ? "Residential" : "Commercial"}
+          </Badge>
           {listing.featured ? (
             <Badge variant="secondary" className="rounded-sm bg-accent text-accent-foreground">
               Featured
@@ -39,12 +42,13 @@ export function PropertyCard({ listing }: { listing: Listing }) {
       </div>
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex items-baseline justify-between gap-2">
-          <p className="font-serif text-2xl text-foreground">{formatPrice(listing.price, listing.transactionType)}</p>
+          <p className="font-serif text-2xl text-foreground">{
+            listing.category === "residential" ? formatPrice(listing.price, listing.transactionType) : `${formatPrice(listing.lease?.amount ?? 0)}/${listing.lease?.amountPerUnit}`}</p>
         </div>
         <div>
           <h3 className="text-balance font-medium text-foreground">{listingTitle(listing)}</h3>
           <p className="text-sm text-muted-foreground">
-            {listing.neighborhood}, {listing.city}
+            {listing.location.city}
           </p>
         </div>
         <div className="mt-auto flex items-center gap-4 border-t border-border pt-3 text-sm text-muted-foreground">
@@ -62,7 +66,11 @@ export function PropertyCard({ listing }: { listing: Listing }) {
           ) : null}
           <span className="flex items-center gap-1.5">
             <Ruler className="size-4" />
-            {listing.sqft.toLocaleString()} sqft
+            {listing.category === "residential"
+              ? listing?.livingArea?.value || (listing?.livingArea?.minimum + "-" + listing?.livingArea?.maximum) + " " + listing?.livingArea?.units
+              :
+              listing?.sqft + " sqft"
+            }
           </span>
         </div>
       </div>

@@ -21,13 +21,13 @@ export function Hero() {
         playsInline
         className="absolute inset-0 h-full w-full object-cover"
       />
-    
+
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/50 to-black/30" />
       <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-col gap-8 px-6 pb-20 pt-40 md:px-10 md:pb-28">
         <span className="text-xs font-medium uppercase tracking-[0.25em] text-accent">
           Toronto &amp; The GTA
         </span>
-        <h1 className="text-shadow-sm max-w-3xl text-balance font-serif text-5xl leading-[1.05] text-white md:text-7xl">
+        <h1 className="text-shadow-sm max-w-3xl text-balance font-serif text-5xl text-white md:text-7xl">
           Real estate, handled with precision and care
         </h1>
         <p className="max-w-xl text-pretty text-base leading-relaxed text-white/80 md:text-lg">
@@ -35,14 +35,14 @@ export function Hero() {
           neighbourhoods — from Forest Hill estates to waterfront towers.
         </p>
         <div className="flex flex-wrap items-center gap-4 pt-2">
-          <Button size="lg" render={<Link href="/listings" />} nativeButton={false}>
+          <Button size="lg" className="bg-accent/70 hover:bg-accent" render={<Link href="/listings" />} nativeButton={false}>
             View Listings
             <ArrowRight data-icon="inline-end" />
           </Button>
           <Button
             size="lg"
             variant="outline"
-            className="border-white/40 bg-transparent text-white hover:bg-white/10 hover:text-white"
+            className="border-white/40 bg-transparent text-white hover:bg-white hover:text-primary"
             render={<Link href="/home-evaluation" />}
             nativeButton={false}
           >

@@ -3,11 +3,10 @@ import { ArrowRight } from "lucide-react"
 import { PropertyCard } from "@/components/property-card"
 import { SectionHeading } from "@/components/section-heading"
 import { Button } from "@/components/ui/button"
-import { getFeaturedListings } from "@/lib/listings"
-
-export function FeaturedListings() {
-  const listings = getFeaturedListings(3)
-
+import type { Listing } from "@/types/listing"
+export async function FeaturedListings(
+  { listings }: { listings: Listing[] }
+) {
   return (
     <section className="mx-auto max-w-7xl px-6 py-24 md:px-10">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">

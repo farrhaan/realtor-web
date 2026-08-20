@@ -6,15 +6,16 @@ export function listingSlug(listing: Listing): string {
 }
 
 export function listingTitle(listing: Listing): string {
-  return `${listing.propertyType} on ${listing.address.split(",")[0]}`
+  return `${listing.propertyType} on ${listing.location.address.split(",")[0]}`
 }
 
-export function getListingBySlug(slug: string): Listing | undefined {
-  return listings.find((listing) => listingSlug(listing) === slug)
+export async function getListingBySlug(slug: string): Promise<Listing | undefined> {
+  return (await listings).find((listing: Listing) => listingSlug(listing) === slug)
 }
 
-export function filterListings(filters: ListingFilters): Listing[] {
-  return listings.filter((listing) => {
+export async function filterListings(filters: ListingFilters): Promise<Listing[]> {
+  const allListings = await listings
+  return allListings.filter((listing) => {
     if (filters.transactionType && listing.transactionType !== filters.transactionType) return false
     if (filters.category && listing.category !== filters.category) return false
     if (filters.status && listing.status !== filters.status) return false
@@ -25,7 +26,7 @@ export function filterListings(filters: ListingFilters): Listing[] {
     if (filters.propertyType && listing.propertyType !== filters.propertyType) return false
     if (filters.query) {
       const q = filters.query.toLowerCase()
-      const haystack = `${listing.address} ${listing.city} ${listing.neighborhood} ${listing.propertyType}`.toLowerCase()
+      const haystack = `${listing.location.address} ${listing.location.city} ${listing.location.neighborhood} ${listing.propertyType}`.toLowerCase()
       if (!haystack.includes(q)) return false
     }
     return true
@@ -46,12 +47,14 @@ export function sortListings(input: Listing[], sort: SortOption): Listing[] {
   }
 }
 
-export function getFeaturedListings(limit = 6): Listing[] {
-  return sortListings(listings, "recommended").slice(0, limit)
+export async function getFeaturedListings(limit = 6): Promise<Listing[]> {
+  const allListings = await listings
+  return sortListings(allListings, "recommended").slice(0, limit)
 }
 
-export function getRelatedListings(listing: Listing, limit = 3): Listing[] {
-  return listings
+export async function getRelatedListings(listing: Listing, limit = 3): Promise<Listing[]> {
+  const allListings = await listings
+  return allListings
     .filter((item) => item.id !== listing.id && item.category === listing.category)
     .slice(0, limit)
 }

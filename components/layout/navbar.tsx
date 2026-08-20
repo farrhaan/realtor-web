@@ -50,7 +50,7 @@ export function Navbar() {
         <Link
           href="/"
           className={cn(
-            "font-serif text-xl tracking-tight transition-colors",
+            "font-serif font-bold text-xl tracking-tight transition-colors",
             solid ? "text-accent" : "text-accent",
           )}
         >

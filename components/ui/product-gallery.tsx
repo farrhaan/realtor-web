@@ -224,7 +224,7 @@ export function ProductGallery({
                             ref={(element) => {
                                 imageRefs.current[index] = element
                             }}
-                            className="relative aspect-square w-full shrink-0 overflow-hidden rounded-xl bg-muted">
+                            className="relative aspect-[1.5] border border-primary w-full shrink-0 overflow-hidden rounded-xl bg-muted">
                             <Image
                                 src={image}
                                 alt={`${alt} ${index + 1}`}

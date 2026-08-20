@@ -11,12 +11,12 @@ export const agent: Agent = {
     "Raised in the city she now serves, Makdas brings an insider's understanding of Toronto's shifting neighborhoods, from the established streets of Rosedale to the rapidly evolving waterfront. Her clients return to her — and refer her — because she treats every transaction, large or small, with the same level of care.",
     "Today, Makdas leads a boutique practice built on discretion, precision, and long-term relationships rather than transaction volume. She is known throughout the GTA for her calm negotiation style and her refusal to let a deal move faster than her clients' comfort.",
   ],
-  phone: "(416) 555-0142",
+  phone: "+1 647-978-9287",
   email: "makdasc@yahoo.com",
   office: {
-    name: "Realty Group",
-    address: "180 Bloor Street West, Suite 402",
-    city: "Toronto, ON M5S 2V6",
+    name: "RE/MAX EXCELLENCE REAL ESTATE",
+    address: "[address here]",
+    city: "Toronto",
   },
   areasServed: [
     "Toronto",
@@ -29,8 +29,8 @@ export const agent: Agent = {
     "Oakville",
   ],
   stats: [
-    { label: "Years Experience", value: "12+" },
-    { label: "Transactions Closed", value: "310+" },
+    { label: "Years Experience", value: "5+" },
+    { label: "Transactions Closed", value: "30+" },
     { label: "Client Satisfaction", value: "98%" },
     { label: "Markets Served", value: "Toronto & GTA" },
   ],
@@ -47,7 +47,7 @@ export const agent: Agent = {
   portrait: "/images/agent-portrait.jpg",
   portraitAlt: "/images/agent-portrait-alt.jpg",
   social: {
-    instagram: "https://instagram.com",
+    instagram: "https://www.instagram.com/makdas_chaudhry/",
     facebook: "https://facebook.com",
     linkedin: "https://linkedin.com",
   },
