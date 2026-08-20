@@ -4,6 +4,7 @@ import { ProcessSteps } from "@/components/sections/process-steps"
 import { ListingsExplorer } from "@/components/listings-explorer"
 import { WhyChoose } from "@/components/sections/why-choose"
 import { CtaBanner } from "@/components/sections/cta-banner"
+import { getListings } from "@/lib/ddf/listings"
 
 export const metadata: Metadata = {
   title: "Buy Residential",
@@ -29,7 +30,10 @@ const steps = [
   },
 ]
 
-export default function BuyResidentialPage() {
+export default async function BuyResidentialPage() {
+  const listingsData = await getListings();
+  const residentialListings = listingsData.listings.filter((listing) => listing.category === "residential");
+
   return (
     <>
       <PageBanner
@@ -44,7 +48,7 @@ export default function BuyResidentialPage() {
         description="Buying a home is a major decision. Here's how Makdas makes the process clear from search to close."
         steps={steps}
       />
-      <ListingsExplorer defaultTransactionType="sale" defaultCategory="residential" lockTransactionType lockCategory />
+      <ListingsExplorer listings={residentialListings} />
       <WhyChoose />
       <CtaBanner
         eyebrow="Ready To Start Looking"

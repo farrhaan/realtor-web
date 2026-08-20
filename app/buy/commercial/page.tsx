@@ -4,6 +4,7 @@ import { ProcessSteps } from "@/components/sections/process-steps"
 import { ListingsExplorer } from "@/components/listings-explorer"
 import { WhyChoose } from "@/components/sections/why-choose"
 import { CtaBanner } from "@/components/sections/cta-banner"
+import { getListings } from "@/lib/ddf/listings"
 
 export const metadata: Metadata = {
   title: "Buy Commercial",
@@ -29,7 +30,10 @@ const steps = [
   },
 ]
 
-export default function BuyCommercialPage() {
+export default async function BuyCommercialPage() {
+    const listingsData = await getListings();
+    const commercialListings = listingsData.listings.filter((listing) => listing.category === "commercial");
+
   return (
     <>
       <PageBanner
@@ -44,7 +48,7 @@ export default function BuyCommercialPage() {
         description="Commercial acquisitions demand rigour. Here's the process Makdas follows on every deal."
         steps={steps}
       />
-      <ListingsExplorer defaultTransactionType="sale" defaultCategory="commercial" lockTransactionType lockCategory />
+      <ListingsExplorer listings={commercialListings} />
       <WhyChoose />
       <CtaBanner
         eyebrow="Ready To Invest"
