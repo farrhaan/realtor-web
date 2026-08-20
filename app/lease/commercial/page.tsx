@@ -4,6 +4,7 @@ import { ProcessSteps } from "@/components/sections/process-steps"
 import { ListingsExplorer } from "@/components/listings-explorer"
 import { WhyChoose } from "@/components/sections/why-choose"
 import { CtaBanner } from "@/components/sections/cta-banner"
+import { getListings } from "@/lib/ddf/listings"
 
 export const metadata: Metadata = {
   title: "Lease Commercial",
@@ -29,7 +30,11 @@ const steps = [
   },
 ]
 
-export default function LeaseCommercialPage() {
+export default async function LeaseCommercialPage() {
+  const listingsData = await getListings();
+  const commercialListings = listingsData.listings.filter((listing) => listing.category === "commercial");
+  const leaseListings = commercialListings.filter((listing) => listing.transactionType === "lease");
+
   return (
     <>
       <PageBanner
@@ -44,7 +49,7 @@ export default function LeaseCommercialPage() {
         description="Commercial leasing has more moving parts than a home search. Here's how Makdas manages the process."
         steps={steps}
       />
-      <ListingsExplorer defaultTransactionType="lease" defaultCategory="commercial" lockTransactionType lockCategory />
+      <ListingsExplorer listings={leaseListings} />
       <WhyChoose />
       <CtaBanner
         eyebrow="Ready To Expand"
