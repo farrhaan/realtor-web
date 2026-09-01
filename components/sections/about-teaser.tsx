@@ -22,15 +22,15 @@ export function AboutTeaser() {
           <h2 className="text-balance font-serif text-4xl leading-[1.1] md:text-5xl">{agent.name}</h2>
           <p className="text-pretty text-base leading-relaxed text-muted-foreground">{agent.shortBio}</p>
           <ul className="flex flex-col gap-3 text-sm text-foreground">
-            {agent.memberships.map((membership) => (
-              <li key={membership} className="flex items-center gap-3">
+            {agent.bio.map((bio, key) => (
+              <li key={key} className="flex items-center gap-3">
                 <span className="h-px w-6 bg-accent" aria-hidden="true" />
-                {membership}
+                {bio}
               </li>
             ))}
           </ul>
           <Button size="lg" className="mt-2 w-fit" render={<Link href="/about" />} nativeButton={false}>
-            More About Makdas
+            Meet Makdas
             <ArrowRight data-icon="inline-end" />
           </Button>
         </div>

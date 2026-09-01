@@ -27,8 +27,8 @@ export function Hero() {
         <span className="text-xs font-medium uppercase tracking-[0.25em] text-accent">
           Toronto &amp; The GTA
         </span>
-        <h1 className="text-shadow-sm max-w-3xl text-balance font-serif text-5xl text-white md:text-7xl">
-          FIND THE RIGHT PROPERTY. MAKE THE RIGHT MOVE.
+        <h1 className="text-shadow-sm max-w-5xl text-balance font-serif text-5xl text-white md:text-7xl">
+          Find the right property. <br /> Make the right move.
         </h1>
         <p className="max-w-xl text-pretty text-base leading-relaxed text-white/80 md:text-lg">
           Residential and commercial real estate guidance for buyers, sellers, investors and businesses across Oakville, Mississauga, Toronto and the GTA.

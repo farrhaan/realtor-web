@@ -39,7 +39,7 @@ export const serviceBlocks: ServiceBlock[] = [
   {
     key: "residential",
     title: "Residential",
-    description: "Buying, selling, and leasing homes throughout Toronto and the GTA.",
+    description: "Buying, selling, leasing or investing? Get knowledgeable representation from property search through negotiation and closing.",
     image: "/images/residential-block.png",
     cta: "Explore Residential",
     href: "/buy/residential",
@@ -47,7 +47,7 @@ export const serviceBlocks: ServiceBlock[] = [
   {
     key: "commercial",
     title: "Commercial",
-    description: "Office, retail, industrial, and investment properties across the region.",
+    description: "Strategic representation for businesses, landlords and investors buying, selling or leasing commercial real estate.",
     image: "/images/commercial-block.png",
     cta: "Explore Commercial",
     href: "/buy/commercial",

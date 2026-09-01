@@ -16,8 +16,8 @@ export default async function Home() {
     <>
       <Hero />
       <StatsBar />
-      <FeaturedListings listings={listingsData.listings} />
       <ServiceBlocks />
+      <FeaturedListings listings={listingsData.listings} />
       <AboutTeaser />
       <WhyChoose />
       <MarketAreasSection />

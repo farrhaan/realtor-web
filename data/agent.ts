@@ -5,12 +5,11 @@ export const agent: Agent = {
   title: "REALTOR®",
   designation: "Sales Representative",
   shortBio:
-    "Makdas Chaudhry helps buyers, sellers, and investors navigate Toronto and GTA real estate with clarity, discretion, and results.",
+    `Real Estate Decisions Deserve More Than a Sales Pitch.`
+  ,
   bio: [
-    "Makdas Chaudhry has spent over a decade guiding clients through some of Toronto's most competitive real estate transactions. Her approach blends deep neighborhood knowledge with a calm, strategic hand — whether she's negotiating on behalf of a first-time buyer or positioning a commercial property for sale.",
-    "Raised in the city she now serves, Makdas brings an insider's understanding of Toronto's shifting neighborhoods, from the established streets of Rosedale to the rapidly evolving waterfront. Her clients return to her — and refer her — because she treats every transaction, large or small, with the same level of care.",
-    "Today, Makdas leads a boutique practice built on discretion, precision, and long-term relationships rather than transaction volume. She is known throughout the GTA for her calm negotiation style and her refusal to let a deal move faster than her clients' comfort.",
-  ],
+    "Makdas Chaudhry provides hands-on residential and commercial real estate representation focused on understanding each client’s goals, evaluating the market and negotiating the strongest possible outcome.",
+    "Whether you’re purchasing your first home, selling a family property, acquiring an investment or finding a location for your business, you’ll receive practical advice throughout the process.",],
   phone: "+1 647-978-9287",
   email: "makdasc@yahoo.com",
   office: {
