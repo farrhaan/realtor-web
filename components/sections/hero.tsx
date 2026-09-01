@@ -28,15 +28,14 @@ export function Hero() {
           Toronto &amp; The GTA
         </span>
         <h1 className="text-shadow-sm max-w-3xl text-balance font-serif text-5xl text-white md:text-7xl">
-          Real estate, handled with precision and care
+          FIND THE RIGHT PROPERTY. MAKE THE RIGHT MOVE.
         </h1>
         <p className="max-w-xl text-pretty text-base leading-relaxed text-white/80 md:text-lg">
-          Makdas Chaudhry guides discerning buyers and sellers through Toronto&apos;s most sought-after
-          neighbourhoods — from Forest Hill estates to waterfront towers.
+          Residential and commercial real estate guidance for buyers, sellers, investors and businesses across Oakville, Mississauga, Toronto and the GTA.
         </p>
         <div className="flex flex-wrap items-center gap-4 pt-2">
           <Button size="lg" className="bg-accent/70 hover:bg-accent" render={<Link href="/listings" />} nativeButton={false}>
-            View Listings
+            Search Properties
             <ArrowRight data-icon="inline-end" />
           </Button>
           <Button
@@ -46,7 +45,7 @@ export function Hero() {
             render={<Link href="/home-evaluation" />}
             nativeButton={false}
           >
-            Get a Free Home Evaluation
+            Get my Property Value
           </Button>
         </div>
       </div>
